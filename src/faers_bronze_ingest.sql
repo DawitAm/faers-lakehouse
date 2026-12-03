@@ -3,7 +3,13 @@
 -- DELETE26Q3.txt is headerless and contains one case ID per line.
 
 -- DEMO: demographic and report records.
-CREATE OR REFRESH STREAMING TABLE faers_demo_raw AS
+CREATE OR REFRESH STREAMING TABLE faers_demo_raw 
+(
+  CONSTRAINT too_many_null_COLUMNS 
+  CHECK ( event_dt IS NULL AND mfr_num IS NULL  AND age IS NULL AND sex IS NULL AND wt IS NULL AND to_mfr IS NULL)
+  ON VIOLATION WARN
+)
+AS
 WITH input AS (
   SELECT
     *,
