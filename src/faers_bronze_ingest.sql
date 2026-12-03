@@ -6,8 +6,8 @@
 CREATE OR REFRESH STREAMING TABLE faers_demo_raw 
 (
   CONSTRAINT too_many_null_COLUMNS 
-  CHECK ( event_dt IS NULL AND mfr_num IS NULL  AND age IS NULL AND sex IS NULL AND wt IS NULL AND to_mfr IS NULL)
-  ON VIOLATION WARN
+  EXPECT ( event_dt IS NULL AND mfr_num IS NULL  AND age IS NULL AND sex IS NULL AND wt IS NULL AND to_mfr IS NULL)
+  -- no ON VIOLATION .... defaults to WARNNING
 )
 AS
 WITH input AS (
