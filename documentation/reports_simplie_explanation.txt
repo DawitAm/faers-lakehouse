@@ -1,0 +1,33 @@
+﻿These tables are text files used to record reports of harmful or unexpected effects involving medicines or medical devices. "yyQq" means a year and quarter—for example, "DEMO23Q1.TXT" might contain reports from the first quarter of 2023.
+
+1. DEMO — Patient and report details
+Basic information about the person and the report, such as age, sex, country, and report date.
+Each report has one DEMO record.
+
+2. DRUG — Medicines involved
+Lists every medicine or vaccine reported in a case, along with details such as dose and whether it was suspected to have caused the problem.
+A report may have one or more records here.
+
+3. REAC — What happened
+Lists the health problems or unwanted effects experienced, such as rash, nausea, or hospitalization.
+Terms are standardized using MedDRA, a common medical vocabulary used to describe side effects consistently.
+A report may have one or more reactions.
+
+4. OUTC — Final result or outcome
+Describes what happened to the patient after the event, such as recovered, still affected, hospitalized, or died.
+A report may have no outcome or several outcome entries.
+
+5. RPSR — Where the report came from
+Identifies who sent the report, such as a doctor, patient, pharmacist, hospital, or drug company.
+A report may have no source or multiple sources.
+
+6. THER — Medicine timing
+Records when a reported medicine was started and stopped, such as "started April 1" or "still taking."
+It may contain no entries or several entries for each medicine.
+
+7. INDI — Reasons for taking the medicines
+Records the conditions or diagnoses for which each medicine was used, such as "migraine," "high blood pressure," or "pain."
+A report may have no diagnosis entries or several entries for each medicine.
+
+How they fit together:
+A single report starts with the patient and case information in DEMO, then links to the medicines in DRUG, reactions in REAC, outcomes in OUTC, report sources in RPSR, treatment dates in THER, and reasons for treatment in INDI.
