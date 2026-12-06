@@ -1,17 +1,17 @@
 CREATE OR REFRESH MATERIALIZED VIEW fda_dev.gold.drug_reactions_stats
 AS
 	WITH reac AS
-	(	arters 
+	( 
 		SELECT 
 			r.pt, 
 			d.drugname,
-			source_quarter,
+			r.source_quarter,
 			CASE 
-				WHEN r.role_cod =='PS' THEN 'Primary Suspect'
-				WHEN r.role_cod =='SS' THEN 'Secondary Suspect'
-				WHEN r.role_cod =='C' THEN 'Concomitant'
-				WHEN r.role_cod =='I' THEN 'Interacting'
-				WHEN r.role_cod =='DN' THEN 'Drug Not Administered'
+				WHEN d.role_cod =='PS' THEN 'Primary Suspect'
+				WHEN d.role_cod =='SS' THEN 'Secondary Suspect'
+				WHEN d.role_cod =='C' THEN 'Concomitant'
+				WHEN d.role_cod =='I' THEN 'Interacting'
+				WHEN d.role_cod =='DN' THEN 'Drug Not Administered'
 				ELSE 'Unknown'
 			END AS role_description	
 		FROM fda_dev.silver.faers_reac_silver AS r INNER JOIN fda_dev.silver.faers_drug_silver AS d
